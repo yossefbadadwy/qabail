@@ -1,0 +1,46 @@
+/* طبقة الحركة لموقع قبائل — تتضاف فوق style.css من غير ما تغيّر فيه حاجة */
+.progress-bar{position:fixed;top:0;right:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(270deg,var(--accent),var(--gold-soft));z-index:9999;pointer-events:none}
+
+.header{transition:background .4s,box-shadow .4s}
+.header.scrolled{background:rgba(10,10,10,.94);box-shadow:0 1px 0 var(--line)}
+
+/* هيرو: الفيديو والنص بيتحركوا مع السكرول (القيم بييجوا من motion.js) */
+.hero{overflow:hidden}
+.hero-video{transform:scale(var(--hero-scale,1));will-change:transform}
+.hero > *:not(.hero-video){transform:translateY(var(--hero-shift,0px));opacity:var(--hero-fade,1);will-change:transform,opacity}
+
+/* ظهور العناوين: قناع بيتفتح من اليمين */
+.js-motion .section h2{clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.2,.7,.1,1)}
+.js-motion .section h2.in{clip-path:inset(0 0 0 0)}
+.js-motion .lead,.js-motion .story p,.js-motion .reviews-grid img{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js-motion .lead.in,.js-motion .story p.in,.js-motion .reviews-grid img.in{opacity:1;transform:none}
+
+/* الكروت: دخول متتابع + إضاءة دهبية بتمشي ورا الماوس */
+.js-motion .perfume-card{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.1,1),border-color .3s,box-shadow .3s}
+.js-motion .perfume-card.in{opacity:1;transform:none}
+/* نور المسرح: الكارت اللي عليه الماوس بس هو المنوّر */
+.js-motion .perfume-card.in{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.1,1),border-color .3s,box-shadow .3s}
+#products-grid.lit .perfume-card.in:not(.beam){opacity:.5}
+.js-motion .perfume-card.in.beam{transform:translateY(-6px);border-color:var(--accent);
+  box-shadow:0 0 0 1px rgba(232,200,119,.5),0 22px 60px rgba(232,200,119,.22),0 30px 50px rgba(0,0,0,.5)}
+
+#beam,#beam-pool{position:absolute;pointer-events:none;opacity:0;z-index:5;will-change:transform,opacity;transition:opacity .22s ease}
+#beam{top:0;left:0;border-radius:16px;background:linear-gradient(rgba(255,238,196,.24),rgba(255,226,160,.07) 65%,rgba(255,226,160,.02));
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#beam-pool{top:0;left:0;height:44px;border-radius:50%;z-index:4;background:radial-gradient(ellipse at center,rgba(255,232,170,.35),rgba(255,232,170,0) 70%)}
+#beam.on,#beam-pool.on{opacity:1}
+#beam.on,#beam-pool.on{transition:opacity .22s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+
+/* شريط أسماء العطور */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--card);direction:ltr}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font:700 28px 'Reem Kufi',sans-serif;color:var(--gold-soft);white-space:nowrap}
+.marquee span::after{content:"✦";margin-inline-start:48px;color:var(--accent);font-size:16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .js-motion .section h2,.js-motion .lead,.js-motion .story p,.js-motion .reviews-grid img,.js-motion .perfume-card{opacity:1;transform:none;clip-path:none;transition:none}
+  .marquee-track{animation:none}
+  .hero-video,.hero > *:not(.hero-video){transform:none;opacity:1}
+}

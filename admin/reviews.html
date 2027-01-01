@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>قبائل | إدارة آراء العملاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .wrap { max-width: 980px; margin: 24px auto 64px; padding: 0 18px; }
+    .box { padding: 26px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .box h1 { margin: 0 0 6px; color: var(--gold-soft); font-size: 32px; }
+    .box h2 { margin: 26px 0 12px; color: var(--gold-soft); font-size: 23px; }
+    .box label { display: block; margin: 14px 0 6px; font-weight: 700; color: var(--gold-soft); font-size: 15px; }
+    .box input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: #0A0A0A; color: var(--light-text); font: 500 15px 'Tajawal', sans-serif; }
+    .list { display: grid; gap: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0A0A0A; }
+    .item.is-hidden { opacity: 0.55; }
+    .review-thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .item button { cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--tent); color: var(--gold-soft); }
+    .item button.danger { background: #3a1a1a; border-color: #8a3a3a; color: #f0b4a8; }
+    .msg { min-height: 22px; margin-top: 14px; color: #E8A39A; font-size: 15px; }
+    .ok { color: var(--gold-soft); }
+    .btn { cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 15px; }
+    @media (max-width: 720px) { .item { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <header class="adm-header" dir="rtl">
+    <div class="adm-header-inner">
+      <a href="../index.html" class="adm-brand"><img src="../images/logo.png" alt="قبائل"></a>
+
+      <nav class="adm-nav" aria-label="تنقل لوحة الإدارة">
+        <a href="products.html">المنتجات</a>
+        <a href="reviews.html" class="active">آراء العملاء</a>
+        <a href="taste.html">على ذوقك</a>
+        <a href="../index.html">المتجر</a>
+      </nav>
+
+      <div class="adm-actions">
+        <button type="button" class="adm-logout-btn" id="logout-btn">خروج</button>
+        <button type="button" class="adm-burger" id="adminBurgerBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-backdrop" id="adminDrawerBackdrop"></div>
+    <aside class="adm-drawer" id="adminDrawer" aria-label="قائمة الجوال للإدارة">
+      <div class="adm-drawer-head">
+        <span class="adm-brand"><img src="../images/logo.png" alt="قبائل"></span>
+        <button type="button" class="adm-drawer-close" id="adminDrawerClose" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="adm-drawer-links">
+        <a href="products.html">المنتجات</a>
+        <a href="reviews.html" class="active">آراء العملاء</a>
+        <a href="taste.html">على ذوقك</a>
+        <a href="../index.html">المتجر</a>
+      </div>
+      <div class="adm-drawer-footer">
+        <button type="button" class="adm-logout-btn adm-logout-full" id="adminMobileLogoutBtn">خروج</button>
+      </div>
+    </aside>
+  </header>
+
+  <div class="wrap">
+    <div class="box">
+      <h1>إدارة آراء العملاء</h1>
+      <p class="mood" style="margin:0 0 12px;">أضف صور التقييمات أو تحكم في ترتيبها وإظهارها وإخفائها وحذفها.</p>
+
+      <h2>الآراء الحالية</h2>
+      <div class="list" id="review-list"></div>
+
+      <h2>إضافة رأي جديد</h2>
+      <form id="review-form">
+        <label for="r-file">صورة الرأي</label>
+        <input id="r-file" type="file" accept="image/*" required>
+
+        <label for="r-order">ترتيب الظهور (رقم، الأصغر يظهر الأول)</label>
+        <input id="r-order" type="number" min="0" placeholder="0">
+
+        <button class="btn" type="submit" id="r-save-btn" style="width:100%;margin-top:18px;">إضافة الرأي</button>
+      </form>
+      <div class="msg" id="review-msg"></div>
+    </div>
+  </div>
+
+  <script src="../db.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    if (window.QabailAuth.requireLogin()) {
+      const listEl = document.getElementById("review-list");
+      const msgEl = document.getElementById("review-msg");
+      const saveBtn = document.getElementById("r-save-btn");
+
+      document.getElementById("logout-btn").addEventListener("click", () => window.QabailAuth.logout());
+
+      async function loadReviews() {
+        listEl.textContent = "جاري التحميل...";
+        try {
+          const res = await fetch(SB_URL + "/rest/v1/reviews?select=*&order=sort_order.asc,id.desc", {
+            headers: window.QabailAuth.authHeaders()
+          });
+          if (res.status === 401) {
+            window.QabailAuth.logout();
+            return;
+          }
+          const rows = await res.json();
+          listEl.textContent = "";
+          rows.forEach((row) => {
+            const item = document.createElement("div");
+            item.className = "item" + (row.hidden ? " is-hidden" : "");
+
+            const left = document.createElement("div");
+            left.style.cssText = "display:flex;align-items:center;gap:12px;flex-wrap:wrap;";
+
+            const img = document.createElement("img");
+            img.src = row.image;
+            img.alt = "رأي عميل";
+            img.className = "review-thumb";
+
+            const orderBox = document.createElement("div");
+            orderBox.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
+
+            if (row.hidden) {
+              const hiddenTag = document.createElement("span");
+              hiddenTag.textContent = "مخفي —";
+              orderBox.appendChild(hiddenTag);
+            }
+
+            const lbl = document.createElement("span");
+            lbl.textContent = "ترتيب:";
+
+            const orderInput = document.createElement("input");
+            orderInput.type = "number";
+            orderInput.min = "0";
+            orderInput.value = row.sort_order ?? 0;
+            orderInput.style.cssText = "width:76px;padding:5px 8px;font-size:14px;";
+
+            const saveOrderBtn = document.createElement("button");
+            saveOrderBtn.type = "button";
+            saveOrderBtn.textContent = "حفظ الترتيب";
+            saveOrderBtn.addEventListener("click", async () => {
+              msgEl.textContent = "";
+              msgEl.className = "msg";
+              const newOrder = Number(orderInput.value) || 0;
+              const r = await fetch(SB_URL + "/rest/v1/reviews?id=eq." + row.id, {
+                method: "PATCH",
+                headers: window.QabailAuth.authHeaders(),
+                body: JSON.stringify({ sort_order: newOrder })
+              });
+              if (r.status === 401) { window.QabailAuth.logout(); return; }
+              if (!r.ok) {
+                msgEl.textContent = "ما اتحدثش الترتيب: " + (await r.text());
+                return;
+              }
+              msgEl.textContent = "تم تحديث الترتيب ✓";
+              msgEl.className = "msg ok";
+              loadReviews();
+            });
+
+            orderBox.appendChild(lbl);
+            orderBox.appendChild(orderInput);
+            orderBox.appendChild(saveOrderBtn);
+
+            left.appendChild(img);
+            left.appendChild(orderBox);
+
+            const actions = document.createElement("div");
+            actions.className = "item-actions";
+
+            const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
+            hideBtn.textContent = row.hidden ? "إظهار" : "إخفاء";
+            hideBtn.addEventListener("click", async () => {
+              msgEl.textContent = "";
+              msgEl.className = "msg";
+              const r = await fetch(SB_URL + "/rest/v1/reviews?id=eq." + row.id, {
+                method: "PATCH",
+                headers: window.QabailAuth.authHeaders(),
+                body: JSON.stringify({ hidden: !row.hidden })
+              });
+              if (r.status === 401) { window.QabailAuth.logout(); return; }
+              loadReviews();
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "danger";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", async () => {
+              if (!confirm("متأكد إنك عايز تحذف الرأي ده؟")) return;
+              msgEl.textContent = "";
+              msgEl.className = "msg";
+              const r = await fetch(SB_URL + "/rest/v1/reviews?id=eq." + row.id, {
+                method: "DELETE",
+                headers: window.QabailAuth.authHeaders()
+              });
+              if (r.status === 401) { window.QabailAuth.logout(); return; }
+              loadReviews();
+            });
+
+            actions.appendChild(hideBtn);
+            actions.appendChild(delBtn);
+            item.appendChild(left);
+            item.appendChild(actions);
+            listEl.appendChild(item);
+          });
+        } catch (err) {
+          listEl.textContent = "ما قدرتش أجيب الآراء، جرّب تحدّث الصفحة.";
+        }
+      }
+
+      document.getElementById("review-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msgEl.textContent = "";
+        msgEl.className = "msg";
+        const file = document.getElementById("r-file").files[0];
+        if (!file) return;
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "جاري الرفع...";
+
+        try {
+          const safeName = "r" + Date.now() + "-" + file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "");
+          const up = await fetch(SB_URL + "/storage/v1/object/products/reviews/" + safeName, {
+            method: "POST",
+            headers: {
+              apikey: SB_KEY,
+              Authorization: "Bearer " + window.QabailAuth.getToken(),
+              "Content-Type": file.type
+            },
+            body: file
+          });
+          if (!up.ok) {
+            msgEl.textContent = "ما اترفعتش: " + (await up.text());
+            return;
+          }
+
+          const row = {
+            image: SB_URL + "/storage/v1/object/public/products/reviews/" + safeName,
+            sort_order: Number(document.getElementById("r-order").value) || 0,
+            hidden: false
+          };
+
+          const res = await fetch(SB_URL + "/rest/v1/reviews", {
+            method: "POST",
+            headers: window.QabailAuth.authHeaders({ Prefer: "return=minimal" }),
+            body: JSON.stringify(row)
+          });
+
+          if (res.status === 401) {
+            window.QabailAuth.logout();
+            return;
+          }
+          if (!res.ok) {
+            msgEl.textContent = "ما اتحفظش: " + (await res.text());
+            return;
+          }
+
+          msgEl.textContent = "تمت إضافة الرأي ✓";
+          msgEl.className = "msg ok";
+          document.getElementById("review-form").reset();
+          loadReviews();
+        } catch (err) {
+          msgEl.textContent = "حصلت مشكلة في الاتصال، جرّب تاني.";
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "إضافة الرأي";
+        }
+      });
+
+      loadReviews();
+    }
+  </script>
+</body>
+</html>

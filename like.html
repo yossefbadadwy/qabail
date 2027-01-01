@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قبائل | على ذوقك</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <style>
+    .like-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .like-head h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--gold-soft);
+    }
+
+    .like-search-row {
+      margin-bottom: 28px;
+    }
+
+    .like-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--light-text);
+      font: 500 16px 'Tajawal', sans-serif;
+    }
+
+    .like-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .like-sections {
+      display: grid;
+      gap: 24px;
+    }
+
+    .like-block {
+      background: linear-gradient(165deg, rgba(24, 18, 13, 0.96), rgba(13, 10, 7, 0.99));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .like-block-title {
+      margin: 0 0 16px;
+      font-size: clamp(20px, 2.8vw, 26px);
+      color: var(--gold-soft);
+      line-height: 1.55;
+    }
+
+    .ltr-pill {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ref-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ref-pair.single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .ref-card {
+      background: rgba(15, 11, 8, 0.9);
+      border: 1px solid rgba(212, 168, 75, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .ref-img-box {
+      position: relative;
+      height: 175px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #140e09;
+      border: 1px solid rgba(212, 168, 75, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      padding: 6px;
+    }
+
+    .ref-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .ref-img-box.no-img img {
+      display: none;
+    }
+
+    .ref-fallback-name {
+      display: none;
+      padding: 8px;
+      color: var(--gold-soft);
+      font-size: 14px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .ref-img-box.no-img .ref-fallback-name {
+      display: block;
+    }
+
+    .ref-name {
+      margin: 0;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--light-text);
+      direction: ltr;
+    }
+
+    .ref-hint {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #CDBFA3;
+    }
+
+    .qabail-match-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(122, 46, 34, 0.22);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .qabail-match-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .qabail-match-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #120c08;
+      padding: 4px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .qabail-pick-label {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.35;
+    }
+
+    .qabail-match-card .btn {
+      padding: 10px 16px;
+      font-size: 15px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 520px) {
+      .ref-img-box {
+        height: 145px;
+        padding: 6px;
+      }
+      .ref-name {
+        font-size: 13.5px;
+      }
+      .ref-hint {
+        font-size: 12px;
+      }
+      .qabail-match-card {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .qabail-match-card img {
+        width: 58px;
+        height: 58px;
+      }
+      .qabail-pick-label {
+        font-size: 16px;
+      }
+      .qabail-match-card .btn {
+        padding: 9px 14px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="قبائل"></a>
+    <nav class="menu">
+      <a href="index.html#perfumes">العطور</a>
+      <a href="like.html">على ذوقك</a>
+      <a href="reviews.html">آراء عملائنا</a>
+      <a href="about.html">حكايتنا</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a class="cart-link" href="cart.html">السلة <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="like-wrap">
+    <div class="like-head">
+      <h1>على ذوقك</h1>
+      <p class="lead" style="margin-bottom: 18px;">
+        ترشيحات مبنية على النوتات والطابع العطري؛ اختار العطر الأقرب ليك من قبائل وافتح صفحته.
+      </p>
+    </div>
+
+    <div class="like-search-row">
+      <input
+        type="search"
+        id="like-search"
+        class="like-search"
+        placeholder="ابحث باسم عطر عالمي أو عطر من قبائل..."
+        aria-label="ابحث عن عطر"
+      >
+    </div>
+
+    <div class="like-sections" id="like-list"></div>
+  </main>
+
+  <footer class="footer">
+    <p>QABAEL | قبائل</p>
+    <p>© جميع الحقوق محفوظة</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <a href="index.html#perfumes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>
+      <span>العطور</span>
+    </a>
+    <a href="like.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      <span>على ذوقك</span>
+    </a>
+    <a href="about.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="1"/></svg>
+      <span>حكايتنا</span>
+    </a>
+    <a class="bn-cart" href="cart.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+      <span>السلة</span>
+      <b class="cart-count">0</b>
+    </a>
+    <a href="contact.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>
+      <span>تواصل</span>
+    </a>
+  </nav>
+
+  <script src="db.js"></script>
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="motion.js"></script>
+  <script>
+    (async function () {
+      const LIKE_IMG_DIR = "images/like/";
+
+      const FALLBACK_PAIRINGS = {
+        afaq: {
+          refs: [
+            { name: "Stronger With You Intensely", note: "دفء وحلاوة وفانيليا وتوابل", file: "img1.jpg" },
+            { name: "Le Male Elixir", note: "لافندر وفانيليا وحلاوة شتوية", file: "img3.jpg" }
+          ]
+        },
+        nafees: {
+          refs: [
+            { name: "Valentino Uomo Born in Roma Intense", note: "سوسن بودري وأناقة دافئة", file: "img10.jpg" },
+            { name: "Gentleman Givenchy Réserve Privée", note: "طابع بودري خشبي راقٍ", file: "img2.jpg" }
+          ]
+        },
+        shumookh: {
+          refs: [
+            { name: "Oud for Greatness", note: "عود وتوابل وثبات قوي", file: "img8.png" },
+            { name: "Layton", note: "توابل وتفاح وأخشاب وفانيليا", file: "img9.jpg" }
+          ]
+        },
+        ateeq: {
+          refs: [
+            { name: "Tuscan Leather", note: "طابع جلدي واضح وجريء", file: "img5.webp" },
+            { name: "Creed Viking", note: "توابل وحمضيات وأخشاب وحضور قوي", file: "img7.jpeg" }
+          ]
+        },
+        tayf: {
+          refs: [
+            { name: "Gentleman Givenchy Boisée", note: "خشبي وتبلي دافئ وأنيق", file: "img4.webp" }
+          ]
+        },
+        "oud-omani": {
+          refs: [
+            { name: "Oud Wood", note: "طابع خشبي وعودي متوازن", file: "img6.jpeg" }
+          ]
+        }
+      };
+
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      function resolveImageUrl(imgVal) {
+        const raw = String(imgVal || "").trim();
+        if (!raw) return "";
+        if (/^https?:\/\//i.test(raw) || raw.startsWith("data:")) return raw;
+        const cleaned = raw.replace(/^(\.\.\/)+/, "").replace(/^\/+/, "");
+        if (cleaned.startsWith("images/")) return cleaned;
+        return `${LIKE_IMG_DIR}${cleaned}`;
+      }
+
+      async function fetchSupabasePairings() {
+        if (typeof SB_URL === "undefined" || typeof SB_KEY === "undefined") {
+          return null;
+        }
+        const url = `${SB_URL}/rest/v1/taste_pairings?select=*&hidden=not.is.true&order=sort_order.asc,id.asc`;
+        const res = await fetch(url, {
+          headers: {
+            apikey: SB_KEY,
+            Authorization: "Bearer " + SB_KEY
+          }
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        return Array.isArray(rows) ? rows : null;
+      }
+
+      const all = await loadProducts();
+      const productByKey = {};
+      all.forEach((p) => {
+        if (p.slug) productByKey[p.slug] = p;
+        if (p.id) productByKey[p.id] = p;
+      });
+
+      const listEl = document.getElementById("like-list");
+      const searchEl = document.getElementById("like-search");
+
+      let entries = [];
+      try {
+        const sbRows = await fetchSupabasePairings();
+        if (sbRows && sbRows.length) {
+          entries = sbRows
+            .map((row) => {
+              const product = productByKey[row.product_slug];
+              if (!product || String(product.id).startsWith("discovery")) return null;
+
+              const refs = [];
+              if (row.ref_name) {
+                refs.push({
+                  name: row.ref_name,
+                  note: row.ref_note || "",
+                  src: resolveImageUrl(row.ref_img)
+                });
+              }
+              if (row.ref_name_2) {
+                refs.push({
+                  name: row.ref_name_2,
+                  note: row.ref_note || "",
+                  src: resolveImageUrl(row.ref_img_2)
+                });
+              }
+              if (!refs.length) return null;
+              return { product, refs };
+            })
+            .filter(Boolean);
+        }
+      } catch (e) {
+        entries = [];
+      }
+
+      if (!entries.length) {
+        entries = all
+          .filter((p) => !String(p.id).startsWith("discovery") && FALLBACK_PAIRINGS[p.id])
+          .map((p) => ({
+            product: p,
+            refs: FALLBACK_PAIRINGS[p.id].refs.map((r) => ({
+              name: r.name,
+              note: r.note || "",
+              src: resolveImageUrl(r.file)
+            }))
+          }));
+      }
+
+      function buildHeading(qabailName, refs) {
+        if (refs.length >= 2) {
+          return `لو بتحب <span class="ltr-pill">${esc(refs[0].name)}</span> و<span class="ltr-pill">${esc(refs[1].name)}</span>، خد <span class="ltr-pill">${esc(qabailName)}</span>`;
+        }
+        return `لو بتحب <span class="ltr-pill">${esc(refs[0].name)}</span>، خد <span class="ltr-pill">${esc(qabailName)}</span>`;
+      }
+
+      function render(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = !q
+          ? entries
+          : entries.filter(({ product, refs }) => {
+              const hay = [
+                product.name,
+                product.inspired,
+                product.mood,
+                ...refs.map((r) => `${r.name} ${r.note || ""}`)
+              ].join(" ").toLowerCase();
+              return hay.includes(q);
+            });
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="like-block" style="text-align:center;">
+              <p class="lead" style="margin:0;">مفيش نتيجة مطابقة لبحثك حاليًا.</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(({ product, refs }) => {
+          const refsHtml = refs.map((r) => {
+            const imgSrc = r.src || "";
+            return `
+              <div class="ref-card">
+                <div class="ref-img-box${imgSrc ? "" : " no-img"}">
+                  <img
+                    src="${esc(imgSrc)}"
+                    alt="${esc(r.name)}"
+                    onerror="this.parentElement.classList.add('no-img')"
+                  >
+                  <div class="ref-fallback-name">${esc(r.name)}</div>
+                </div>
+                <p class="ref-name">${esc(r.name)}</p>
+                ${r.note ? `<p class="ref-hint">${esc(r.note)}</p>` : ""}
+              </div>`;
+          }).join("");
+
+          return `
+            <article class="like-block">
+              <h2 class="like-block-title">${buildHeading(product.name, refs)}</h2>
+              <div class="ref-pair${refs.length === 1 ? " single" : ""}">${refsHtml}</div>
+              <div class="qabail-match-card">
+                <div class="qabail-match-left">
+                  <img src="${esc(product.img)}" alt="${esc(product.name)}">
+                  <p class="qabail-pick-label">خد ${esc(product.name)}</p>
+                </div>
+                <a class="btn" href="perfume.html?id=${encodeURIComponent(product.id)}">شوف العطر</a>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      searchEl.addEventListener("input", () => render(searchEl.value));
+      render("");
+    })();
+  </script>
+</body>
+</html>

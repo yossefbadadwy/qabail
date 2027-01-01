@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قبائل | أصالة العطر.. وفخامة الحضور</title>
+<link rel="icon" type="image/png" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--text:#F1E6CF;--accent:#D4A84B;--gold:#E8C877;--card:#15100C;--line:#4A3A22;--tent:#7A2E22}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{position:relative;background:var(--bg);color:var(--text);font:400 17px/1.8 'Tajawal',sans-serif}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,10,10,.72),rgba(30,14,10,.84)),url(images/hero.jpg) center/cover no-repeat}
+.btn{display:inline-block;padding:14px 34px;border-radius:999px;background:var(--accent);color:#1A1410;font:700 18px 'Tajawal',sans-serif;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--accent)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(#0A0A0Acc,transparent)}
+nav img{height:46px}
+nav a.cta{font-weight:700;color:var(--gold)}
+
+/* مشهد السكرول: الفيديو ثابت والكلام بيتغيّر */
+.story{height:400vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));filter:brightness(.85) saturate(1.1)}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,10,10,.75) 100%)}
+.scene{position:absolute;z-index:2;max-width:760px;padding:0 24px;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s,transform .8s;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene h1,.scene h2{font:700 clamp(40px,8vw,92px)/1.15 'Reem Kufi',sans-serif;color:var(--gold);margin-bottom:14px}
+.scene p{font-size:clamp(17px,2.4vw,23px);margin-bottom:26px}
+.scene img.logo{width:min(240px,55vw);margin-bottom:10px}
+.dots{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:34px;height:3px;background:#ffffff33;transition:background .4s,width .4s}
+.dots i.on{background:var(--accent);width:56px}
+
+section.block{padding:96px 5vw;max-width:1180px;margin:auto}
+section.block h2{font:700 clamp(30px,5vw,52px)/1.2 'Reem Kufi',sans-serif;color:var(--gold);margin-bottom:10px}
+.lead{color:#CDBFA3;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;transition:transform .5s cubic-bezier(.2,.7,.1,1),border-color .3s}
+.pcard:hover{transform:translateY(-8px);border-color:var(--accent)}
+.pcard .im{aspect-ratio:4/5;overflow:hidden;background:#000}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pcard:hover img{transform:scale(1.07)}
+.pcard div.t{padding:16px 18px}
+.pcard h3{font:700 24px 'Reem Kufi',sans-serif;color:var(--gold)}
+.pcard small{color:#CDBFA3}
+.pcard b{color:var(--accent);display:block;margin-top:6px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+.final{text-align:center;padding:110px 5vw;background:linear-gradient(transparent,rgba(122,46,34,.35) 60%,transparent)}
+.final h2{font:700 clamp(34px,6vw,64px) 'Reem Kufi',sans-serif;color:var(--gold);margin-bottom:12px}
+.final .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+footer{text-align:center;padding:30px;color:#CDBFA3;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  .story{height:auto}.stage{position:relative;height:auto;display:block}
+  .stage video{display:none}.stage .poster{position:absolute}
+  .scene{position:relative;opacity:1;transform:none;padding:70px 24px;margin:auto}.dots{display:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><img src="images/logo.png" alt="قبائل"></a>
+  <a class="cta" href="index.html#perfumes">كل العطور</a>
+</nav>
+
+<div class="story" id="story">
+  <div class="stage">
+    <img class="poster" src="images/hero.jpg" alt="">
+    <video autoplay muted loop playsinline poster="images/hero.jpg"><source src="images/hero.mp4" type="video/mp4"></video>
+
+    <div class="scene on">
+      <img class="logo" src="images/logo.png" alt="قبائل">
+      <p>عطور مصنوعة على ذاكرة الصحراء.</p>
+      <a class="btn" href="#perfumes">اكتشف العطور</a>
+    </div>
+    <div class="scene">
+      <h2>لكل ريحة أصل</h2>
+      <p>عود، عنبر، توابل، وأخشاب دافئة، من الشرق والغرب في تركيز Extrait de Parfum.</p>
+    </div>
+    <div class="scene">
+      <h2>ولكل ريحة حكاية</h2>
+      <p>جرّب أكتر من رائحة في Discovery Box قبل ما تختار عطرك بالحجم الكامل.</p>
+      <a class="btn ghost" href="index.html#perfumes">شوف الـ Discovery Box</a>
+    </div>
+    <div class="scene">
+      <h2>أصالة العطر.. وفخامة الحضور</h2>
+      <p>سبع روائح، والشحن لكل محافظات مصر.</p>
+      <a class="btn" href="#perfumes">اختار ريحتك</a>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<section class="block" id="perfumes">
+  <h2 class="reveal">الأكثر طلبًا</h2>
+  <p class="lead reveal">اختيارات بتبدأ من ٣٠٠ جنيه لحجم ٣٠ مل.</p>
+  <div class="grid">
+    <a class="pcard reveal" href="perfume.html?id=fitna"><div class="im"><img src="images/fitna.jpg" alt="فتنة" loading="lazy"></div><div class="t"><h3>فتنة</h3><small>حمضي، زهري، عنبري وخشبي، للرجال والنساء</small><b>الأكثر مبيعًا</b></div></a>
+    <a class="pcard reveal" href="perfume.html?id=afaq"><div class="im"><img src="images/afaq.jpg" alt="أفق" loading="lazy"></div><div class="t"><h3>أفق</h3><small>شتوي، دافئ، حلو، رجالي</small></div></a>
+    <a class="pcard reveal" href="perfume.html?id=shumookh"><div class="im"><img src="images/shumookh.jpg" alt="شموخ" loading="lazy"></div><div class="t"><h3>شموخ</h3><small>شرقي، خشبي، فاخر</small></div></a>
+    <a class="pcard reveal" href="perfume.html?id=ateeq"><div class="im"><img src="images/ateeq.jpg" alt="عتيق" loading="lazy"></div><div class="t"><h3>عتيق</h3><small>جلدي، خشبي، حار ومنعش</small></div></a>
+  </div>
+</section>
+
+<section class="final">
+  <h2 class="reveal">جاهز تختار؟</h2>
+  <p class="lead reveal">كلمنا على واتساب أو اطلب من الموقع مباشرة.</p>
+  <div class="row reveal">
+    <a class="btn" href="index.html#perfumes">تسوّق دلوقتي</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/201097268289?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%82%D8%A8%D8%A7%D8%A6%D9%84%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1">واتساب</a>
+  </div>
+</section>
+<footer>QABAEL | قبائل — © جميع الحقوق محفوظة</footer>
+
+<script>
+(function(){
+  const story=document.getElementById('story'),scenes=[...story.querySelectorAll('.scene')],dots=[...story.querySelectorAll('.dots i')],media=story.querySelector('.stage video');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=-1,tick=false;
+  function update(){
+    tick=false;
+    const r=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight;
+    const p=Math.min(.999,Math.max(0,-r.top/total));
+    const i=Math.floor(p*scenes.length);
+    if(i!==cur){cur=i;scenes.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));}
+    story.style.setProperty('--z',(1+p*.22).toFixed(3));
+  }
+  if(!reduce){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});update();}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+})();
+</script>
+<script src="spray.js"></script>
+</body>
+</html>

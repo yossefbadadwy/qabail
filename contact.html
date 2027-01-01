@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قبائل | تواصل معنا</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-top {
+      max-width: 1080px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .contact-card {
+      background: linear-gradient(160deg, rgba(24, 18, 13, 0.96), rgba(13, 10, 7, 0.99));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 34px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .contact-card h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5vw, 46px);
+      color: var(--gold-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--gold-soft);
+    }
+
+    .info-box p {
+      margin: 0;
+      color: #D9D2C0;
+      font-size: 15px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .faq-item strong {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: #D9D2C0;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="قبائل"></a>
+    <nav class="menu">
+      <a href="index.html#perfumes">العطور</a>
+      <a href="like.html">على ذوقك</a>
+      <a href="reviews.html">آراء عملائنا</a>
+      <a href="about.html">حكايتنا</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a class="cart-link" href="cart.html">السلة <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-top">
+      <div class="contact-card">
+        <h1>تواصل معنا</h1>
+        <p class="lead" style="margin-bottom: 10px;">
+          الشحن متاح لجميع محافظات مصر. راسلنا على واتساب للطلب، الاستفسار، أو ترشيح عطر على ذوقك.
+        </p>
+
+        <div class="contact-actions" aria-label="وسائل التواصل مع قبائل">
+          <a class="btn contact-btn whatsapp-cta" href="https://wa.me/201097268289?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%82%D8%A8%D8%A7%D8%A6%D9%84%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%A3%D9%88%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B7%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B0%D9%88%D9%82%D9%83%D9%85%20%E2%9C%A8" target="_blank" rel="noopener">
+            <span>واتساب</span>
+          </a>
+
+          <a class="social-btn" href="https://www.instagram.com/qabael.perfume" target="_blank" rel="noopener">
+            <span>إنستجرام</span>
+          </a>
+
+          <a class="social-btn" href="https://www.facebook.com/share/1HB4sBMWup/" target="_blank" rel="noopener">
+            <span>فيسبوك</span>
+          </a>
+
+          <a class="social-btn" href="https://www.tiktok.com/@qabael.perfume" target="_blank" rel="noopener">
+            <span>تيك توك</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>الشحن والدفع</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>التوصيل والشحن</h3>
+          <p>بنوصل لكل محافظات مصر، وتقدر تأكد تفاصيل الشحن ومواعيده مباشرة عند إرسال طلبك على واتساب.</p>
+        </div>
+        <div class="info-box">
+          <h3>طرق الدفع</h3>
+          <p>تقدر تطلب عبر السلة وتكمل الطلب على واتساب، مع إتاحة وسائل الدفع المتاحة عند التأكيد (زي إنستاباي أو فودافون كاش حسب المتاح).</p>
+        </div>
+        <div class="info-box">
+          <h3>مساعدة في الاختيار</h3>
+          <p>محتار بين أكتر من عطر؟ جرّب مستشار الذوق أو صفحة "على ذوقك" أو اسألنا على واتساب.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>أسئلة شائعة</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong>أقدر أجرّب أكتر من عطر قبل ما أختار الحجم الكبير؟</strong>
+          <p>أيوة، متوفر بوكس الاكتشاف (Discovery Box) بحجمين عشان تجرب أكتر من رائحة وتختار الأنسب ليك.</p>
+        </div>
+        <div class="faq-item">
+          <strong>إزاي أطلب أكتر من عطر في أوردر واحد؟</strong>
+          <p>ضيف العطور والأحجام اللي تعجبك للسلة، ومن صفحة السلة ابعت الطلب كامل رسالة واحدة على واتساب.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>QABAEL | قبائل</p>
+    <p>© جميع الحقوق محفوظة</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <a href="index.html#perfumes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>
+      <span>العطور</span>
+    </a>
+    <a href="like.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      <span>على ذوقك</span>
+    </a>
+    <a href="about.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="1"/></svg>
+      <span>حكايتنا</span>
+    </a>
+    <a class="bn-cart" href="cart.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+      <span>السلة</span>
+      <b class="cart-count">0</b>
+    </a>
+    <a href="contact.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>
+      <span>تواصل</span>
+    </a>
+  </nav>
+
+  <script src="db.js"></script>
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

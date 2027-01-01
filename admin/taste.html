@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>قبائل | إدارة على ذوقك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .wrap { max-width: 980px; margin: 24px auto 64px; padding: 0 18px; }
+    .box { padding: 26px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .box h1 { margin: 0 0 6px; color: var(--gold-soft); font-size: 32px; }
+    .box h2 { margin: 26px 0 12px; color: var(--gold-soft); font-size: 23px; }
+    .box h3 { margin: 18px 0 8px; color: var(--accent); font-size: 18px; }
+    .box label { display: block; margin: 12px 0 6px; font-weight: 700; color: var(--gold-soft); font-size: 15px; }
+    .box input, .box select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: #0A0A0A; color: var(--light-text); font: 500 15px 'Tajawal', sans-serif; }
+    .box input[type="checkbox"] { width: auto; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sub-card { padding: 14px; margin-top: 14px; border: 1px solid rgba(212,168,75,.25); border-radius: 12px; background: rgba(0,0,0,.28); }
+    .list { display: grid; gap: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0A0A0A; }
+    .item.is-hidden { opacity: 0.55; }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .item button { cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--tent); color: var(--gold-soft); }
+    .item button.danger { background: #3a1a1a; border-color: #8a3a3a; color: #f0b4a8; }
+    .msg { min-height: 22px; margin-top: 14px; color: #E8A39A; font-size: 15px; }
+    .ok { color: var(--gold-soft); }
+    .hint { margin-top: 5px; font-size: 13px; color: #CDBFA3; }
+    .btn { cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 15px; }
+    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } .item { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <header class="adm-header" dir="rtl">
+    <div class="adm-header-inner">
+      <a href="../index.html" class="adm-brand"><img src="../images/logo.png" alt="قبائل"></a>
+
+      <nav class="adm-nav" aria-label="تنقل لوحة الإدارة">
+        <a href="products.html">المنتجات</a>
+        <a href="reviews.html">آراء العملاء</a>
+        <a href="taste.html" class="active">على ذوقك</a>
+        <a href="../index.html">المتجر</a>
+      </nav>
+
+      <div class="adm-actions">
+        <button type="button" class="adm-logout-btn" id="logout-btn">خروج</button>
+        <button type="button" class="adm-burger" id="adminBurgerBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-backdrop" id="adminDrawerBackdrop"></div>
+    <aside class="adm-drawer" id="adminDrawer" aria-label="قائمة الجوال للإدارة">
+      <div class="adm-drawer-head">
+        <span class="adm-brand"><img src="../images/logo.png" alt="قبائل"></span>
+        <button type="button" class="adm-drawer-close" id="adminDrawerClose" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="adm-drawer-links">
+        <a href="products.html">المنتجات</a>
+        <a href="reviews.html">آراء العملاء</a>
+        <a href="taste.html" class="active">على ذوقك</a>
+        <a href="../index.html">المتجر</a>
+      </div>
+      <div class="adm-drawer-footer">
+        <button type="button" class="adm-logout-btn adm-logout-full" id="adminMobileLogoutBtn">خروج</button>
+      </div>
+    </aside>
+  </header>
+
+  <div class="wrap">
+    <div class="box">
+      <h1>إدارة ترشيحات «على ذوقك»</h1>
+      <p class="mood" style="margin:0 0 12px;">اربط عطرًا عالميًا أو عطرين بالعطر المقابل من منتجات قبائل مع رفع الصور.</p>
+
+      <h2>الترشيحات الحالية</h2>
+      <div class="list" id="taste-list"></div>
+
+      <h2 id="form-title">إضافة ترشيح جديد</h2>
+      <form id="taste-form">
+        <input type="hidden" id="t-id">
+        <input type="hidden" id="t-img1-url">
+        <input type="hidden" id="t-img2-url">
+
+        <div class="row">
+          <div>
+            <label for="t-slug">عطر قبائل المقابل</label>
+            <select id="t-slug" required>
+              <option value="">جاري تحميل المنتجات...</option>
+            </select>
+          </div>
+          <div>
+            <label for="t-ref-note">وصف قصير للطابع أو النوتات</label>
+            <input id="t-ref-note" placeholder="دفء وحلاوة وفانيليا وتوابل">
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3 style="margin-top:0;">العطر العالمي الأول (أساسي)</h3>
+          <div class="row">
+            <div>
+              <label for="t-ref-name1">اسم العطر الأول</label>
+              <input id="t-ref-name1" required placeholder="مثال: Stronger With You Intensely">
+            </div>
+            <div>
+              <label for="t-img1-file">رفع صورة العطر الأول</label>
+              <input id="t-img1-file" type="file" accept="image/*">
+              <div class="hint" id="t-img1-hint">اختر صورة من جهازك أو اتركها كما هي عند التعديل.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3 style="margin-top:0;">العطر العالمي الثاني (إضافي / اختياري)</h3>
+          <div class="row">
+            <div>
+              <label for="t-ref-name2">اسم العطر الثاني</label>
+              <input id="t-ref-name2" placeholder="مثال: Khamrah أو اتركه فارغًا">
+            </div>
+            <div>
+              <label for="t-img2-file">رفع صورة العطر الثاني</label>
+              <input id="t-img2-file" type="file" accept="image/*">
+              <div class="hint" id="t-img2-hint">اختياري — يُستخدم عندما يجمع الترشيح بين عطرين.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <div>
+            <label for="t-order">ترتيب الظهور (رقم، الأصغر يظهر الأول)</label>
+            <input id="t-order" type="number" min="0" placeholder="0">
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+              <input type="checkbox" id="t-hidden"> إخفاء الترشيح
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button class="btn" type="submit" id="t-save-btn" style="flex:1;">حفظ الترشيح</button>
+          <button class="btn" type="button" id="t-reset-btn" style="background:transparent;border:1px solid var(--line);color:var(--light-text);">مسح</button>
+        </div>
+      </form>
+      <div class="msg" id="taste-msg"></div>
+    </div>
+  </div>
+
+  <script src="../db.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    if (window.QabailAuth.requireLogin()) {
+      const slugSelect = document.getElementById("t-slug");
+      const listEl = document.getElementById("taste-list");
+      const msgEl = document.getElementById("taste-msg");
+      const saveBtn = document.getElementById("t-save-btn");
+      let productsMap = {};
+
+      document.getElementById("logout-btn").addEventListener("click", () => window.QabailAuth.logout());
+
+      function resetForm() {
+        document.getElementById("taste-form").reset();
+        document.getElementById("t-id").value = "";
+        document.getElementById("t-img1-url").value = "";
+        document.getElementById("t-img2-url").value = "";
+        document.getElementById("t-img1-hint").textContent = "اختر صورة من جهازك أو اتركها كما هي عند التعديل.";
+        document.getElementById("t-img2-hint").textContent = "اختياري — يُستخدم عندما يجمع الترشيح بين عطرين.";
+        document.getElementById("form-title").textContent = "إضافة ترشيح جديد";
+      }
+
+      document.getElementById("t-reset-btn").addEventListener("click", () => {
+        resetForm();
+        msgEl.textContent = "";
+      });
+
+      async function loadProductsDropdown() {
+        try {
+          const res = await fetch(
+            SB_URL + "/rest/v1/products?select=name,slug&order=sort_order.asc,id.asc",
+            { headers: window.QabailAuth.authHeaders() }
+          );
+          if (res.status === 401) { window.QabailAuth.logout(); return; }
+          const rows = await res.json();
+          productsMap = {};
+          slugSelect.innerHTML = "";
+          rows.forEach((p) => {
+            if (!p.slug) return;
+            productsMap[p.slug] = p.name;
+            const opt = document.createElement("option");
+            opt.value = p.slug;
+            opt.textContent = `${p.name} (${p.slug})`;
+            slugSelect.appendChild(opt);
+          });
+        } catch (e) {
+          slugSelect.innerHTML = '<option value="">تعذر تحميل المنتجات</option>';
+        }
+      }
+
+      async function uploadImage(file, prefix) {
+        const safeName = prefix + "-" + Date.now() + "-" + file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "");
+        const up = await fetch(SB_URL + "/storage/v1/object/products/taste/" + safeName, {
+          method: "POST",
+          headers: {
+            apikey: SB_KEY,
+            Authorization: "Bearer " + window.QabailAuth.getToken(),
+            "Content-Type": file.type
+          },
+          body: file
+        });
+        if (!up.ok) {
+          throw new Error("ما اترفعتش الصورة: " + (await up.text()));
+        }
+        return SB_URL + "/storage/v1/object/public/products/taste/" + safeName;
+      }
+
+      async function loadTaste() {
+        listEl.textContent = "جاري التحميل...";
+        try {
+          const res = await fetch(SB_URL + "/rest/v1/taste_pairings?select=*&order=sort_order.asc,id.asc", {
+            headers: window.QabailAuth.authHeaders()
+          });
+          if (res.status === 401) { window.QabailAuth.logout(); return; }
+          if (!res.ok) {
+            listEl.textContent = "جدول taste_pairings محتاج تحديث أو إنشاء؛ شغّل كود SQL بالأعلى أولًا.";
+            return;
+          }
+          const rows = await res.json();
+          listEl.textContent = "";
+          if (!rows.length) {
+            listEl.textContent = "لا توجد ترشيحات مضافة بعد.";
+            return;
+          }
+
+          rows.forEach((row) => {
+            const item = document.createElement("div");
+            item.className = "item" + (row.hidden ? " is-hidden" : "");
+
+            const pairNames = [row.ref_name, row.ref_name_2].filter(Boolean).join(" + ");
+            const qabailName = productsMap[row.product_slug] || row.product_slug;
+
+            const info = document.createElement("span");
+            info.textContent = `${pairNames}  ←  ${qabailName}` + (row.hidden ? " (مخفي)" : "");
+
+            const actions = document.createElement("div");
+            actions.className = "item-actions";
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.textContent = "تعديل";
+            editBtn.addEventListener("click", () => {
+              document.getElementById("t-id").value = row.id;
+              slugSelect.value = row.product_slug || "";
+              document.getElementById("t-ref-name1").value = row.ref_name || "";
+              document.getElementById("t-ref-name2").value = row.ref_name_2 || "";
+              document.getElementById("t-ref-note").value = row.ref_note || "";
+              document.getElementById("t-img1-url").value = row.ref_img || "";
+              document.getElementById("t-img2-url").value = row.ref_img_2 || "";
+              document.getElementById("t-order").value = row.sort_order ?? 0;
+              document.getElementById("t-hidden").checked = row.hidden === true;
+              document.getElementById("t-img1-hint").textContent = row.ref_img
+                ? "صورة العطر الأول محفوظة؛ ارفع ملفًا جديدًا فقط لتغييرها."
+                : "اختر صورة من جهازك.";
+              document.getElementById("t-img2-hint").textContent = row.ref_img_2
+                ? "صورة العطر الثاني محفوظة؛ ارفع ملفًا جديدًا فقط لتغييرها."
+                : "اختياري — يُستخدم عندما يجمع الترشيح بين عطرين.";
+              document.getElementById("form-title").textContent = "تعديل: " + pairNames;
+              msgEl.textContent = "";
+              window.scrollTo({ top: document.getElementById("taste-form").offsetTop - 20, behavior: "smooth" });
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "danger";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", async () => {
+              if (!confirm("متأكد من حذف هذا الترشيح؟")) return;
+              const r = await fetch(SB_URL + "/rest/v1/taste_pairings?id=eq." + row.id, {
+                method: "DELETE",
+                headers: window.QabailAuth.authHeaders()
+              });
+              if (r.status === 401) { window.QabailAuth.logout(); return; }
+              loadTaste();
+            });
+
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+            item.appendChild(info);
+            item.appendChild(actions);
+            listEl.appendChild(item);
+          });
+        } catch (err) {
+          listEl.textContent = "تعذر تحميل الترشيحات.";
+        }
+      }
+
+      document.getElementById("taste-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msgEl.textContent = "";
+        msgEl.className = "msg";
+        saveBtn.disabled = true;
+        saveBtn.textContent = "جاري الحفظ...";
+
+        try {
+          let img1 = document.getElementById("t-img1-url").value.trim() || null;
+          let img2 = document.getElementById("t-img2-url").value.trim() || null;
+
+          const file1 = document.getElementById("t-img1-file").files[0];
+          if (file1) {
+            img1 = await uploadImage(file1, "t1");
+          }
+
+          const file2 = document.getElementById("t-img2-file").files[0];
+          if (file2) {
+            img2 = await uploadImage(file2, "t2");
+          }
+
+          const id = document.getElementById("t-id").value;
+          const payload = {
+            product_slug: slugSelect.value,
+            ref_name: document.getElementById("t-ref-name1").value.trim(),
+            ref_name_2: document.getElementById("t-ref-name2").value.trim() || null,
+            ref_note: document.getElementById("t-ref-note").value.trim() || null,
+            ref_img: img1,
+            ref_img_2: img2,
+            sort_order: Number(document.getElementById("t-order").value) || 0,
+            hidden: document.getElementById("t-hidden").checked
+          };
+
+          const url = id
+            ? SB_URL + "/rest/v1/taste_pairings?id=eq." + id
+            : SB_URL + "/rest/v1/taste_pairings";
+
+          const res = await fetch(url, {
+            method: id ? "PATCH" : "POST",
+            headers: window.QabailAuth.authHeaders({ Prefer: "return=minimal" }),
+            body: JSON.stringify(payload)
+          });
+
+          if (res.status === 401) { window.QabailAuth.logout(); return; }
+          if (!res.ok) {
+            msgEl.textContent = "ما اتحفظش: " + (await res.text());
+            return;
+          }
+
+          msgEl.textContent = id ? "تم تعديل الترشيح ✓" : "تم إضافة الترشيح ✓";
+          msgEl.className = "msg ok";
+          if (!id) resetForm();
+          await loadTaste();
+        } catch (err) {
+          msgEl.textContent = err.message || "حصلت مشكلة في الاتصال.";
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "حفظ الترشيح";
+        }
+      });
+
+      (async () => {
+        await loadProductsDropdown();
+        await loadTaste();
+      })();
+    }
+  </script>
+</body>
+</html>
